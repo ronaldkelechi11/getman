@@ -1,0 +1,43 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.request-pane {
+  display: flex;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.request-pane select,
+.request-pane input {
+  margin-right: 10px;
+  flex-grow: 1;
+}
+
+.request-config-panes {
+  display: flex;
+}
+
+.pane {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane textarea {
+  flex-grow: 1;
+  resize: none;
+}
+
+.response-pane {
+  flex-grow: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.response-meta {
+  margin-bottom: 10px;
+}

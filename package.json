@@ -1,0 +1,66 @@
+{
+  "name": "getman",
+  "displayName": "Getman",
+  "description": "A basic Postman-like HTTP client for VS Code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:getman.start"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "getman.start",
+        "title": "Start Getman"
+      },
+      {
+        "command": "getman.createRequest",
+        "title": "Create New Request",
+        "icon": "$(add)"
+      },
+      {
+        "command": "getman.switchEnvironment",
+        "title": "Switch Environment"
+      },
+      {
+        "command": "getman.createEnvironment",
+        "title": "Create Environment"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "getman.createRequest",
+          "when": "view == getman-sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "getman-sidebar",
+          "name": "Getman"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "uuid": "^13.0.0"
+  }
+}
